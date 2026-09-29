@@ -79,7 +79,8 @@ class AdaptTrainer:
             self.configs.adapt_wd,
         )
         adapter.ego_model.eval()
-        adapter.tokenizer.unfreeze()
+        #adapter.tokenizer.unfreeze()
+        adapter.tokenizer.unfreeze_encoder()
         adapter.tokenizer.train()
         optimizer = torch.optim.AdamW(adapter.tokenizer.parameters(), lr=self.configs.adapt_lr, weight_decay=self.configs.adapt_wd)
         loader = DataLoader(
@@ -119,7 +120,8 @@ class AdaptTrainer:
             self.configs.adapt_wd,
         )
         adapter.ego_model.eval()
-        adapter.tokenizer.unfreeze()
+        #adapter.tokenizer.unfreeze()
+        adapter.tokenizer.unfreeze_encoder()
         adapter.tokenizer.train()
         optimizer = torch.optim.AdamW(adapter.tokenizer.parameters(), lr=self.configs.adapt_lr, weight_decay=self.configs.adapt_wd)
         loader = self._make_graph_loader(dataset, shuffle=True)
