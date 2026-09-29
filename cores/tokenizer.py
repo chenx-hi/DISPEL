@@ -201,3 +201,11 @@ class BernoulliVQVAE(nn.Module):
     def unfreeze(self) -> None:
         for param in self.parameters():
             param.requires_grad_(True)
+
+    def unfreeze_encoder(self) -> None:
+        """Train only the tokenizer encoder while preserving token semantics."""
+        self.train()
+        for param in self.parameters():
+            param.requires_grad_(False)
+        for param in self.encoder.parameters():
+            param.requires_grad_(True)
