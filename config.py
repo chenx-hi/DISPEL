@@ -62,7 +62,7 @@ class DISPELConfig:
     projection_dim: int = 128
     projection_layers: int = 1
     stage2_epochs: int = 10
-    stage2_batch_size: int = 256
+    stage2_batch_size: int = 2048 #256
     temperature: float = 0.2
     max_grad_norm: float = 1.0
     use_prototype_loss: bool = False
